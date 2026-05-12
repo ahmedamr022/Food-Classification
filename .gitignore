@@ -1,0 +1,42 @@
+# ============================================
+# Food Image Classifier - .gitignore
+# ============================================
+
+# --- Dataset files (too large for GitHub) ---
+data/
+*.zip
+*.tar.gz
+
+# --- Trained model files (too large) ---
+models/*.pth
+models/*.pt
+models/*.h5
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# --- Jupyter Notebook ---
+.ipynb_checkpoints/
+
+# --- Virtual Environment ---
+venv/
+env/
+.env
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
