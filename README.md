@@ -4,35 +4,21 @@ A deep learning web app that classifies food from images and estimates calories 
 
 > Upload a photo of food → get the name + estimated calories
 
+**[Try the Live Demo](https://huggingface.co/spaces/BoTahex/food-image-classifier)**
+
+---
+
 ## Demo
 
-[Live Demo on Hugging Face](https://huggingface.co/spaces/BoTahex/food-image-classifier)
+![App Demo](images/app_demo.png)
 
 ---
 
-## How It Works
+## Sample Food Classes
 
-1. ResNet50 pretrained on ImageNet is fine-tuned on the Food-101 dataset (101,000 images across 101 categories)
-2. Transfer learning — early layers are frozen, last block + classification head are retrained
-3. The model is served through a web app where users upload food images
-4. Returns top-5 predictions with confidence scores and calorie estimates
+The model recognizes **101 different food categories** from the Food-101 dataset:
 
----
-
-## Project Structure
-
-```
-├── notebooks/
-│   └── food-image-classifier.ipynb   # Full training pipeline (run on Kaggle)
-├── app/
-│   └── app.py                        # Gradio web app
-├── models/
-│   └── food_classifier_resnet50.pth  # Trained weights (not in repo)
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
-```
+![Food Classes](images/food_classes.png)
 
 ---
 
@@ -48,6 +34,14 @@ A deep learning web app that classifies food from images and estimates calories 
 
 ---
 
+## How It Works
+
+1. ResNet50 pretrained on ImageNet is fine-tuned on the Food-101 dataset
+2. Transfer learning — early layers frozen, last block + classification head retrained
+3. User uploads a food image → model returns top-5 predictions with confidence + calorie estimate
+
+---
+
 ## Model Details
 
 | Property | Value |
@@ -60,10 +54,28 @@ A deep learning web app that classifies food from images and estimates calories 
 | Hardware | Kaggle GPU (T4) |
 
 ### Training
-- Optimizer: Adam (lr=1e-4 for pretrained, lr=1e-3 for new layers)
+- Optimizer: Adam (lr=1e-4 pretrained, lr=1e-3 new layers)
 - Scheduler: ReduceLROnPlateau
-- Data Augmentation: random crop, horizontal flip, rotation, color jitter
+- Augmentation: random crop, horizontal flip, rotation, color jitter
 - Dropout: 0.4
+
+---
+
+## Project Structure
+
+```
+├── notebooks/
+│   └── food-image-classifier.ipynb   # Full training pipeline (run on Kaggle)
+├── app/
+│   └── app.py                        # Gradio web app
+├── models/
+│   └── food_classifier_resnet50.pth  # Trained weights (not in repo)
+├── images/                           # README images
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ---
 
@@ -71,12 +83,12 @@ A deep learning web app that classifies food from images and estimates calories 
 
 ```bash
 git clone https://github.com/ahmedamr022/Food-Classification.git
-cd Food-Image-Classifier
+cd Food-Classification
 pip install -r requirements.txt
 python app/app.py
 ```
 
-You need the model file in `models/` — train it yourself using the notebook on Kaggle, or download from the Hugging Face Space.
+You need the model file in `models/` — train it using the notebook on Kaggle, or download from the Hugging Face Space.
 
 ---
 
